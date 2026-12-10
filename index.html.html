@@ -1,0 +1,914 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Autopartes ND Store | Tienda de Autopartes</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f8;
+            color: #222;
+        }
+
+        /* ENCABEZADO */
+        header {
+            background-color: #111827;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #ff5a1f;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ff5a1f;
+        }
+
+        /* PORTADA */
+        .banner {
+            background: linear-gradient(
+                rgba(0, 0, 0, 0.7),
+                rgba(0, 0, 0, 0.7)
+            ),
+            url("https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1400&q=80");
+
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .banner h1 {
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        .banner p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .banner a {
+            background-color: #ff5a1f;
+            color: white;
+            padding: 14px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        /* BUSCADOR */
+        .busqueda {
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .busqueda input {
+            width: 90%;
+            max-width: 500px;
+            padding: 14px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        /* CATALOGO */
+        .catalogo {
+            padding: 40px 8%;
+        }
+
+        .catalogo h2 {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+
+        .filtros {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .filtros button {
+            padding: 10px 18px;
+            margin: 5px;
+            border: none;
+            background-color: #111827;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .filtros button:hover {
+            background-color: #ff5a1f;
+        }
+
+        .productos {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(230px, 1fr)
+            );
+            gap: 25px;
+        }
+
+        .producto {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .producto:hover {
+            transform: translateY(-5px);
+        }
+
+        .producto img {
+            width: 100%;
+            height: 200px;
+            object-fit: contain;
+            background-color: #fff;
+            padding: 10px;
+        }
+
+        .producto-info {
+            padding: 20px;
+        }
+
+        .producto h3 {
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .producto p {
+            color: #666;
+            margin-bottom: 12px;
+        }
+
+        .precio {
+            color: #ff5a1f;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .producto button {
+            width: 100%;
+            padding: 12px;
+            background-color: #ff5a1f;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .producto button:hover {
+            background-color: #e44810;
+        }
+
+        /* CARRITO */
+        .carrito {
+            background-color: white;
+            margin: 40px 8%;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .carrito h2 {
+            margin-bottom: 20px;
+        }
+
+        #lista-carrito {
+            margin-bottom: 20px;
+            line-height: 2;
+        }
+
+        .total {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff5a1f;
+            margin-bottom: 20px;
+        }
+
+        .btn-whatsapp {
+            display: inline-block;
+            background-color: #25d366;
+            color: white;
+            padding: 14px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* PIE DE PAGINA */
+        footer {
+            background-color: #111827;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 600px) {
+            .banner h1 {
+                font-size: 30px;
+            }
+
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            nav a {
+                margin: 8px;
+                display: inline-block;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header>
+        <div class="logo">AUTOPARTES ND
+
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#productos">Productos</a>
+            <a href="#carrito">Carrito 🛒</a>
+        </nav>
+    </header>
+
+    <!-- PORTADA -->
+    <section class="banner" id="inicio">
+        <h1>Todo para tu automóvil</h1>
+
+        <p>
+            Encuentra repuestos de calidad para mantener
+            tu vehículo en perfecto funcionamiento.
+        </p>
+
+        <a href="#productos">Ver productos</a>
+    </section>
+
+    <!-- BUSCADOR -->
+    <section class="busqueda">
+        <input
+            type="text"
+            id="buscar"
+            placeholder="Buscar autopartes..."
+            onkeyup="buscarProducto()"
+        >
+    </section>
+
+    <!-- CATALOGO -->
+    <section class="catalogo" id="productos">
+
+        <h2>Nuestros productos</h2>
+
+        <div class="filtros">
+            <button onclick="filtrarProductos('todos')">
+                Todos
+            </button>
+
+            <button onclick="filtrarProductos('motor')">
+                Motor
+            </button>
+
+            <button onclick="filtrarProductos('electrico')">
+                Sistema eléctrico
+            </button>
+
+            <button onclick="filtrarProductos('encendido')">
+                Encendido
+            </button>
+        </div>
+
+        <div class="productos">
+
+            <!-- CARBURADOR -->
+            <div class="producto" data-categoria="motor">
+                <img
+                    src="C:\Users\KATERIN CUSI\OneDrive\Imágenes\HTML\IMAGENES\car 4y.avif"
+                    alt="Carburador para automóvil"
+                >
+
+                <div class="producto-info">
+                    <h3>Carburador 4Y-1RZ</h3>
+
+                    <p>
+                        Carburador para vehículos livianos.
+                    </p>
+
+                    <div class="precio">Bs 1300</div>
+
+                    <button onclick="agregarCarrito('Carburador', 1300)">
+                        Agregar al carrito
+                    </button>
+                </div>
+            </div>
+<!-- CARBURADOR -->
+            <div class="producto" data-categoria="motor">
+                <img
+                    src="C:\Users\KATERIN CUSI\OneDrive\Imágenes\HTML\IMAGENES\car F10A.avif"
+                    alt="Carburador para automóvil"
+                >
+
+                <div class="producto-info">
+                    <h3>Carburador F10A</h3>
+
+                    <p>
+                        Carburador para vehículos livianos.
+                    </p>
+
+                    <div class="precio">Bs 1300</div>
+
+                    <button onclick="agregarCarrito('Carburador', 1300)">
+                        Agregar al carrito
+                    </button>
+                </div>
+            </div>
+<!-- CARBURADOR -->
+            <div class="producto" data-categoria="motor">
+                <img
+                    src="C:\Users\KATERIN CUSI\OneDrive\Imágenes\HTML\IMAGENES\car 4k.jpg"
+                    alt="Carburador para automóvil"
+                >
+
+                <div class="producto-info">
+                    <h3>Carburador 4K</h3>
+
+                    <p>
+                        Carburador para vehículos livianos.
+                    </p>
+
+                    <div class="precio">Bs 1100</div>
+
+                    <button onclick="agregarCarrito('Carburador', 1100)">
+                        Agregar al carrito
+                    </button>
+                </div>
+            </div>
+<!-- CARBURADOR -->
+            <div class="producto" data-categoria="motor">
+                <img
+                    src="C:\Users\KATERIN CUSI\OneDrive\Imágenes\HTML\IMAGENES\car j15.jpg"
+                    alt="Carburador para automóvil"
+                >
+
+                <div class="producto-info">
+                    <h3>Carburador J15</h3>
+
+                    <p>
+                        Carburador para vehículos livianos.
+                    </p>
+
+                    <div class="precio">Bs 1200</div>
+
+                    <button onclick="agregarCarrito('Carburador', 1200)">
+                        Agregar al carrito
+                    </button>
+                </div>
+            </div>
+
+
+            <!-- ALTERNADOR -->
+            <div class="producto" data-categoria="electrico">
+                <img
+                    src="C:\Users\KATERIN CUSI\OneDrive\Imágenes\HTML\IMAGENES\alt ka20.jpg"
+                    alt="Alternador de automóvil"
+                >
+
+                <div class="producto-info">
+                    <h3>Alternador KA-20</h3>
+
+                    <p>
+                        Alternador para sistema eléctrico.
+                    </p>
+
+                    <div class="precio">Bs 1550</div>
+
+                    <button onclick="agregarCarrito('Alternador', 1550)">
+                        Agregar al carrito
+                    </button>
+                </div>
+            </div>
+<!-- ALTERNADOR -->
+            <div class="producto" data-categoria="electrico">
+                <img
+                    src="C:\Users\KATERIN CUSI\OneDrive\Imágenes\HTML\IMAGENES\alt 4y.avif"
+                    alt="Alternador de automóvil"
+                >
+
+                <div class="producto-info">
+                    <h3>Alternador 4Y</h3>
+
+                    <p>
+                        Alternador para sistema eléctrico.
+                    </p>
+
+                    <div class="precio">Bs 980</div>
+
+                    <button onclick="agregarCarrito('Alternador', 980)">
+                        Agregar al carrito
+                    </button>
+                </div>
+            </div>
+<!-- ALTERNADOR -->
+            <div class="producto" data-categoria="electrico">
+                <img
+                    src="C:\Users\KATERIN CUSI\OneDrive\Imágenes\HTML\IMAGENES\alt 5a.jpg"
+                    alt="Alternador de automóvil"
+                >
+
+                <div class="producto-info">
+                    <h3>Alternador 5A</h3>
+
+                    <p>
+                        Alternador para sistema eléctrico.
+                    </p>
+
+                    <div class="precio">Bs 1000</div>
+
+                    <button onclick="agregarCarrito('Alternador', 1000)">
+                        Agregar al carrito
+                    </button>
+                </div>
+            </div>
+<!-- ALTERNADOR -->
+            <div class="producto" data-categoria="electrico">
+                <img
+                    src="C:\Users\KATERIN CUSI\OneDrive\Imágenes\HTML\IMAGENES\alt 3s.jpg"
+                    alt="Alternador de automóvil"
+                >
+
+                <div class="producto-info">
+                    <h3>Alternador 3S</h3>
+
+                    <p>
+                        Alternador para sistema eléctrico.
+                    </p>
+
+                    <div class="precio">Bs 1200</div>
+
+                    <button onclick="agregarCarrito('Alternador', 1200)">
+                        Agregar al carrito
+                    </button>
+                </div>
+            </div>
+
+            <!-- ARRANQUE -->
+            <div class="producto" data-categoria="electrico">
+                <img
+                    src="C:\Users\KATERIN CUSI\OneDrive\Imágenes\HTML\IMAGENES\arra 3s.jpg"
+                    alt="Motor de arranque"
+                >
+
+                <div class="producto-info">
+                    <h3>Motor de arranque 3S</h3>
+
+                    <p>
+                        Arranque para motores de vehículos.
+                    </p>
+
+                    <div class="precio">Bs 980</div>
+
+                    <button onclick="agregarCarrito('Motor de arranque', 980)">
+                        Agregar al carrito
+                    </button>
+                </div>
+            </div>
+ <!-- ARRANQUE -->
+            <div class="producto" data-categoria="electrico">
+                <img
+                    src="C:\Users\KATERIN CUSI\OneDrive\Imágenes\HTML\IMAGENES\arra 5a.jpg"
+                    alt="Motor de arranque"
+                >
+
+                <div class="producto-info">
+                    <h3>Motor de arranque 5A</h3>
+
+                    <p>
+                        Arranque para motores de vehículos.
+                    </p>
+
+                    <div class="precio">Bs 900</div>
+
+                    <button onclick="agregarCarrito('Motor de arranque', 900)">
+                        Agregar al carrito
+                    </button>
+                </div>
+            </div>
+ <!-- ARRANQUE -->
+            <div class="producto" data-categoria="electrico">
+                <img
+                    src="C:\Users\KATERIN CUSI\OneDrive\Imágenes\HTML\IMAGENES\arra f10a.jpg"
+                    alt="Motor de arranque"
+                >
+
+                <div class="producto-info">
+                    <h3>Motor de arranque F10A</h3>
+
+                    <p>
+                        Arranque para motores de vehículos.
+                    </p>
+
+                    <div class="precio">Bs 850</div>
+
+                    <button onclick="agregarCarrito('Motor de arranque', 850)">
+                        Agregar al carrito
+                    </button>
+                </div>
+            </div>
+ <!-- ARRANQUE -->
+            <div class="producto" data-categoria="electrico">
+                <img
+                    src="C:\Users\KATERIN CUSI\OneDrive\Imágenes\HTML\IMAGENES\arra ka20.jpg"
+                    alt="Motor de arranque"
+                >
+
+                <div class="producto-info">
+                    <h3>Motor de arranque K-20</h3>
+
+                    <p>
+                        Arranque para motores de vehículos.
+                    </p>
+
+                    <div class="precio">Bs 980</div>
+
+                    <button onclick="agregarCarrito('Motor de arranque', 980)">
+                        Agregar al carrito
+                    </button>
+                </div>
+            </div>
+ <!-- ARRANQUE -->
+            <div class="producto" data-categoria="electrico">
+                <img
+                    src="C:\Users\KATERIN CUSI\OneDrive\Imágenes\HTML\IMAGENES\arra na20.jpg"
+                    alt="Motor de arranque"
+                >
+
+                <div class="producto-info">
+                    <h3>Motor de arranque NA-20</h3>
+
+                    <p>
+                        Arranque para motores de vehículos.
+                    </p>
+
+                    <div class="precio">Bs 1050</div>
+
+                    <button onclick="agregarCarrito('Motor de arranque', 1050)">
+                        Agregar al carrito
+                    </button>
+                </div>
+            </div>
+
+            <!-- BUJIAS -->
+            <div class="producto" data-categoria="encendido">
+                <img
+                    src="C:\Users\KATERIN CUSI\OneDrive\Imágenes\HTML\IMAGENES\NGK.jpg"
+                    alt="Bujías para automóvil punta iridium"
+                >
+
+                <div class="producto-info">
+                    <h3>Bujías NGK</h3>
+
+                    <p>
+                        Juego de bujías para sistema de encendido en punta iridium.
+                    </p>
+
+                    <div class="precio">Bs 300</div>
+
+                    <button onclick="agregarCarrito('Bujías', 300)">
+                        Agregar al carrito
+                    </button>
+                </div>
+            </div>
+<!-- BUJIAS -->
+            <div class="producto" data-categoria="encendido">
+                <img
+                    src="C:\Users\KATERIN CUSI\OneDrive\Imágenes\HTML\IMAGENES\nor.jpg"
+                    alt="Bujías para automóvil punta normal"
+                >
+
+                <div class="producto-info">
+                    <h3>Bujías NGK</h3>
+
+                    <p>
+                        Juego de bujías para sistema de encendido en punta normal de una chispa.
+                    </p>
+
+                    <div class="precio">Bs 180</div>
+
+                    <button onclick="agregarCarrito('Bujías', 180)">
+                        Agregar al carrito
+                    </button>
+                </div>
+            </div>
+<!-- BUJIAS -->
+            <div class="producto" data-categoria="encendido">
+                <img
+                    src="C:\Users\KATERIN CUSI\OneDrive\Imágenes\HTML\IMAGENES\plat.jpg"
+                    alt="Bujías para automóvil"
+                >
+
+                <div class="producto-info">
+                    <h3>Bujías NGK</h3>
+
+                    <p>
+                        Juego de bujías para sistema de encendido en platinium.
+                    </p>
+
+                    <div class="precio">Bs 210</div>
+
+                    <button onclick="agregarCarrito('Bujías', 210)">
+                        Agregar al carrito
+                    </button>
+                </div>
+            </div>
+<!-- BUJIAS -->
+            <div class="producto" data-categoria="encendido">
+                <img
+                    src="C:\Users\KATERIN CUSI\OneDrive\Imágenes\HTML\IMAGENES\den.jpg"
+                    alt="Bujías para automóvil punta iridium"
+                >
+
+                <div class="producto-info">
+                    <h3>Bujías DENSO</h3>
+
+                    <p>
+                        Juego de bujías para sistema de encendido en punta iridium.
+                    </p>
+
+                    <div class="precio">Bs 320</div>
+
+                    <button onclick="agregarCarrito('Bujías', 320)">
+                        Agregar al carrito
+                    </button>
+                </div>
+            </div>
+
+<!-- BOMBA DE GASOLINA -->
+<div class="producto" data-categoria="Encendido">
+
+    <img
+        src="C:\Users\KATERIN CUSI\OneDrive\Imágenes\HTML\IMAGENES\bom cli.jpg"
+        alt="Bomba de gasolina"
+    >
+
+    <div class="producto-info">
+
+        <h3>Bomba de gasolina clipse</h3>
+
+        <p>
+            Bomba de combustible para vehículos livianos de 3 y 4 bares.
+        </p>
+
+        <div class="precio">Bs 190</div>
+
+        <button onclick="agregarCarrito('Bomba de gasolina', 190)">
+            Agregar al carrito
+        </button>
+    </div>
+</div>
+<!-- BOMBA DE GASOLINA -->
+<div class="producto" data-categoria="Encendido">
+
+    <img
+        src="C:\Users\KATERIN CUSI\OneDrive\Imágenes\HTML\IMAGENES\bom den.jpg"
+        alt="Bomba de gasolina"
+    >
+
+    <div class="producto-info">
+
+        <h3>Bomba de gasolina denso</h3>
+
+        <p>
+            Bomba de combustible para vehículos livianos de 3 y 4 bares.
+        </p>
+
+        <div class="precio">Bs 210</div>
+
+        <button onclick="agregarCarrito('Bomba de gasolina', 210)">
+            Agregar al carrito
+        </button>
+    </div>
+</div>
+<!-- BOMBA DE GASOLINA -->
+<div class="producto" data-categoria="Encendido">
+
+    <img
+        src="C:\Users\KATERIN CUSI\OneDrive\Imágenes\HTML\IMAGENES\bom nppn.jpg"
+        alt="Bomba de gasolina"
+    >
+
+    <div class="producto-info">
+
+        <h3>Bomba de gasolina NPPN</h3>
+
+        <p>
+            Bomba de combustible para vehículos livianos de 3 bares.
+        </p>
+
+        <div class="precio">Bs 150</div>
+
+        <button onclick="agregarCarrito('Bomba de gasolina', 150)">
+            Agregar al carrito
+        </button>
+
+    </div>
+
+</div>
+
+    </section>
+
+    <!-- CARRITO -->
+    <section class="carrito" id="carrito">
+
+        <h2>🛒 Mi carrito de compras</h2>
+
+        <div id="lista-carrito">
+            Tu carrito está vacío.
+        </div>
+
+        <div class="total">
+            Total: Bs <span id="total">0</span>
+        </div>
+
+        <button class="btn-whatsapp" onclick="comprarWhatsApp()">
+            Realizar pedido por WhatsApp
+        </button>
+
+    </section>
+
+    <!-- PIE DE PAGINA -->
+    <footer>
+        <p>© 2026 AutoParts Store</p>
+        <p>Tu tienda virtual de repuestos para automóviles</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        let carrito = [];
+        let total = 0;
+
+        // AGREGAR PRODUCTOS AL CARRITO
+        function agregarCarrito(nombre, precio) {
+
+            carrito.push({
+                nombre: nombre,
+                precio: precio
+            });
+
+            total += precio;
+
+            actualizarCarrito();
+
+            alert(nombre + " agregado al carrito.");
+        }
+
+        // ACTUALIZAR CARRITO
+        function actualizarCarrito() {
+
+            let lista = document.getElementById("lista-carrito");
+
+            lista.innerHTML = "";
+
+            if (carrito.length === 0) {
+                lista.innerHTML = "Tu carrito está vacío.";
+            }
+
+            carrito.forEach(function(producto, indice) {
+
+                lista.innerHTML += `
+                    ${producto.nombre} - Bs ${producto.precio}
+                    <button onclick="eliminarProducto(${indice})">
+                        Eliminar
+                    </button>
+                    <br>
+                `;
+            });
+
+            document.getElementById("total").textContent = total;
+        }
+
+        // ELIMINAR PRODUCTOS
+        function eliminarProducto(indice) {
+
+            total -= carrito[indice].precio;
+
+            carrito.splice(indice, 1);
+
+            actualizarCarrito();
+        }
+
+        // FILTRAR POR CATEGORIA
+        function filtrarProductos(categoria) {
+
+            let productos = document.querySelectorAll(".producto");
+
+            productos.forEach(function(producto) {
+
+                if (
+                    categoria === "todos" ||
+                    producto.dataset.categoria === categoria
+                ) {
+                    producto.style.display = "block";
+                } else {
+                    producto.style.display = "none";
+                }
+
+            });
+        }
+
+        // BUSCADOR
+        function buscarProducto() {
+
+            let texto = document
+                .getElementById("buscar")
+                .value
+                .toLowerCase();
+
+            let productos = document.querySelectorAll(".producto");
+
+            productos.forEach(function(producto) {
+
+                let nombre = producto
+                    .querySelector("h3")
+                    .textContent
+                    .toLowerCase();
+
+                if (nombre.includes(texto)) {
+                    producto.style.display = "block";
+                } else {
+                    producto.style.display = "none";
+                }
+
+            });
+        }
+
+        // REALIZAR PEDIDO POR WHATSAPP
+        function comprarWhatsApp() {
+
+            if (carrito.length === 0) {
+                alert("Agrega productos antes de realizar tu pedido.");
+                return;
+            }
+
+            let mensaje = "Hola, quiero realizar el siguiente pedido:%0A";
+
+            carrito.forEach(function(producto) {
+
+                mensaje += "- " + producto.nombre +
+                    ": Bs " + producto.precio + "%0A";
+
+            });
+
+            mensaje += "%0ATotal: Bs " + total;
+
+            // Cambia este número por tu número de WhatsApp.
+            // Incluye el código de país y área, sin el signo +.
+            let telefono = "59178531911              +";
+
+            let url = "https://wa.me/" + telefono +
+                "?text=" + mensaje;
+
+            window.open(url, "_blank");
+        }
+
+    </script>
+
+</body>
+</html>
